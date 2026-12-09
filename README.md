@@ -1,8 +1,8 @@
 # sememory
 
-A memory system for Claude Code that is nothing but a folder of markdown files, a few pages of instructions, and two skills. No database, no embeddings, no server. The agent keeps its memory the way it keeps a codebase: with `ls`, `grep`, read and write.
+A memory system for coding agents that is nothing but a folder of markdown files, a page of instructions, and one skill. No database, no embeddings, no server. The agent keeps its memory the way it keeps a codebase: with `ls`, `grep`, read and write.
 
-It replaces Claude Code's built-in auto-memory with something that learns *how you work*, not just facts, and gives every agent you run a shared inbox and outbox.
+It was built for Claude Code, where it replaces the built-in auto-memory, but the rules are a plain `AGENTS.md` that any agent with a global instructions file can follow. It learns *how you work*, not just facts.
 
 ## What's special about it
 
@@ -18,78 +18,71 @@ It replaces Claude Code's built-in auto-memory with something that learns *how y
 
 **It learns who you are, not only what you said.** The agent records what is particular to you: how you phrase requests, what you push back on, what you pick when offered options. If you keep a notes vault or essays, `/dream` distills your values and way of reasoning into `character.md`, so agents making judgment calls for you lean the way you would.
 
-**An inbox and outbox for every agent.** `autopilot/` is a hub shared by all your agents, interactive or background:
-- `todo.md`: you queue tasks in a bare line; agents give them IDs, claim them, and mark them done.
-- `review.md`: agents leave numbered results and questions with a recommendation. You answer when you have time, in chat to any agent: "#12 yes, #13 no".
-- `decisions.md`: every answer is recorded, and answers become patterns, so the same kind of question is not asked twice. Agents only ask when they'd put your chance of accepting their recommendation below 80%; high-stakes actions (merges, deletions, anything leaving the machine) are always asked.
-- `read.html`: when you're the bottleneck, an agent builds a one-page visual reading list of everything waiting on you, with answer buttons and a "Copy answers" line to paste back.
-
-**Parallel autopilot runs.** `/autopilot` works the queue unattended: answered review items first, then your todos, then unfinished work, then (optionally) a dream, design audits against your recorded standards, consistency features, bug hunts on new features, and bold direction proposals written as plans for you to approve. Several runs can work at once; they coordinate by claims in `state.md`, not a lock, and group related tasks into one run.
+**High stakes stay in your words.** Agents may infer low-stakes habits on their own, but rules like where they may commit, push or delete need your own words, quoted and dated.
 
 ## What's in the repo
 
 ```
-CLAUDE.md                      memory rules, appended to ~/.claude/CLAUDE.md
-skills/dream/SKILL.md          /dream: consolidate recent sessions into memory
-skills/autopilot/SKILL.md      /autopilot: one unattended run over the queue
-memory/                        skeleton copied to ~/Documents/memory
-  index.md, inbox.md, about.md, character.md, working-style.md
-  projects/, system/
-  autopilot/PROMPT.md          the autopilot's instructions
-  autopilot/index.md           hub file formats and shared-file rules
-  autopilot/todo.md review.md state.md decisions.md log.md
-  autopilot/reading-template.html
-install.sh                     installs all of the above without overwriting anything
+AGENTS.md               the memory rules, appended to your agent's global instructions
+skills/dream/SKILL.md   /dream: consolidate recent sessions into memory
+memory/                 empty skeleton for the memory folder
+  index.md  inbox.md  about.md  character.md  working-style.md
+  projects/index.md  system/index.md
+install.sh              installs all of the above without overwriting anything
+LICENSE                 MIT
 ```
+
+**About the path `~/Documents/memory`:** it is only an example. The files in this repo use it as a placeholder; put your memory folder wherever you like, and the installer (or your agent) writes your path into the rules and the skill.
 
 ## Install
 
 ```bash
 git clone https://github.com/naromil/sememory.git
-cd sememory && ./install.sh
+cd sememory
+./install.sh --memory ~/path/of/your/choice
 ```
 
-Then write two lines about yourself at the top of `~/Documents/memory/index.md` and work as usual. Run `/dream` every day or two, and `/autopilot` when you want the queue worked. `/dream` needs `jq`.
-
-The memory lives at `~/Documents/memory`. To put it elsewhere, change that path in `CLAUDE.md`, both skills and `memory/autopilot/PROMPT.md` before installing (or use the setup prompt below and tell your agent where).
+Options: `--instructions FILE` for your agent's global instructions file (default `~/.claude/CLAUDE.md`), `--skills DIR` for its skills folder (default `~/.claude/skills`). Then write two lines about yourself at the top of the memory folder's `index.md`, work as usual, and run `/dream` every day or two. `/dream` reads Claude Code transcripts from `~/.claude/projects` and needs `jq`; with another agent, point it at that agent's session logs.
 
 ## Or let your agent set it up
 
-Paste this into Claude Code (or any coding agent that reads a global instructions file):
+Paste this into Claude Code (or any coding agent with a global instructions file):
 
 ```text
 Set up the sememory memory system for me from https://github.com/naromil/sememory.
 
-1. Clone it to a temporary folder and read README.md, CLAUDE.md, both skills and
-   memory/autopilot/PROMPT.md before changing anything on my machine.
-2. Check what I already have: ~/.claude/CLAUDE.md, ~/.claude/skills/, any existing
-   memory folder or notes, and Claude Code's built-in auto-memory. Tell me what
-   would be added and what conflicts, and ask before replacing anything.
-3. Ask me where the memory folder should live (default ~/Documents/memory). If not
-   the default, change the path in CLAUDE.md, the skills and PROMPT.md.
-4. Run install.sh (it never overwrites files), or do the same by hand if I use a
-   different agent: copy memory/ to the memory folder, the skills to my skills
-   folder, and append CLAUDE.md to my global instructions file.
-5. Interview me briefly and fill in the first notes: two lines about me at the top
-   of index.md; about.md; working-style.md with my rules for commits, branches,
-   pushes and what you may do without asking (in my own words, dated); one file
-   under projects/ per active project; anything non-obvious about my machine
-   under system/. If I keep a notes vault or essays, name its path in index.md so
-   /dream can learn from it.
-6. Adapt autopilot/PROMPT.md to me: remove the sections marked (optional) that
-   don't apply (power and GPU, terminal-manager housekeeping, notes tidy) and fill
-   in the ones that do, with my repos and their check commands.
-7. Show me what you wrote, then explain in a few lines how to use it: notes are
-   saved as we work, /dream consolidates them, todo.md and review.md are my
-   inbox and outbox, and /autopilot works the queue.
+1. Clone it to a temporary folder and read README.md, AGENTS.md and
+   skills/dream/SKILL.md before changing anything on my machine.
+2. Ask me where the memory folder should live, unless I already told you in this
+   message. Don't pick a location yourself: ~/Documents/memory in the repo is
+   only an example.
+3. Check what I already have: my global instructions file (for Claude Code,
+   ~/.claude/CLAUDE.md), my skills folder, any existing memory folder or notes,
+   and any built-in memory feature. Tell me what would be added and what
+   conflicts, and ask before replacing anything.
+4. Run install.sh --memory <my folder> (it never overwrites files and writes my
+   path into the rules and the skill). If I use a different agent, pass
+   --instructions and --skills for it, or do the same by hand.
+5. Interview me briefly and fill in the first notes: two lines about me at the
+   top of index.md; about.md; working-style.md with my rules for commits,
+   branches, pushes and what you may do without asking (in my own words, dated);
+   one file under projects/ per active project; anything non-obvious about my
+   machine under system/. If I keep a notes vault or essays, name its path in
+   index.md so /dream can learn from it.
+6. Show me what you wrote, then explain in a few lines how to use it: notes are
+   saved as we work, and /dream consolidates them every day or two.
 ```
 
 ## How it feels in use
 
 - You correct an agent once ("small fixes go straight to main"); it's written down with your words and the date, and every later agent follows it.
 - After a few sessions, `/dream` notices you keep asking for the same thing in different projects and writes it up as an inferred habit, with the evidence.
-- Before bed you drop three lines in `todo.md` and start two `/autopilot` runs. In the morning `review.md` has what they did, what they checked, and two questions with recommendations. You answer "#14 yes, #15 2" in any chat, and the answer becomes a pattern.
+- A month in, a new agent in a new repo already knows your commit rules, your machine's quirks and how you like answers phrased.
 
 ## Privacy
 
 Your memory folder holds personal notes. This repo ships only the instructions and an empty skeleton; keep your own memory folder out of public repos. The rules tell agents never to store passwords, keys or financial details.
+
+## License
+
+MIT © naromil

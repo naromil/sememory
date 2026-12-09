@@ -1,6 +1,6 @@
 # Global memory
 
-You have a persistent memory at `~/Documents/memory/`: a hierarchy of markdown files about the user, their projects, their machine and how they like you to work. It replaces Claude Code's built-in auto-memory. Use your normal tools on it (Glob/ls, Read, Grep, Write, Edit). Its root index is included below.
+You have a persistent memory at `~/Documents/memory/`: a hierarchy of markdown files about the user, their projects, their machine and how they like you to work. It replaces Claude Code's built-in auto-memory. Use your normal tools on it (Glob/ls, Read, Grep, Write, Edit). Its root index is included below; if your agent doesn't load `@` imports, read that `index.md` at the start of every session.
 
 ## Reading
 - At the start of a task, check the index (below) and read the files that look relevant, e.g. the project's file under `projects/` when working in a repo. Grep the folder when past context may matter.
@@ -20,12 +20,5 @@ You have a persistent memory at `~/Documents/memory/`: a hierarchy of markdown f
 - Keep levels of detail: specifics in subject files, a summary at the top of each file or directory index, the broadest picture in the root `index.md`. Keep the root index short; it is loaded into every session.
 - Inferences sit above their evidence: a file's summary and **inferred** lines on top, the dated original observations they rest on kept below them (e.g. a `## Log` section). Don't delete originals when you abstract or condense. Only remove an original when it is wrong, or when the user asks you to forget it. Mark a superseded original as superseded and link to what replaced it.
 - Link related notes with relative markdown links; keep links valid when moving files.
-
-## Autopilot hub (`~/Documents/memory/autopilot/`)
-The user's inbox and outbox for all agents, not just autopilot runs. They queue tasks there and read results when they have time. Formats and shared-file rules are in `autopilot/index.md`; read it before your first write.
-- **Todos**: when the user asks to queue something for later ("add to todo", "for autopilot", "later"), append it to `todo.md`. In an interactive session, work a todo only when the user points you at it, and claim it first.
-- **Reviews**: before you finish, add an entry to `review.md` when your work leaves something for the user to check or decide later: an unmerged branch, an open decision, commands you didn't run, output to look at, or a finished todo. Always add one when you ran unattended (a background worker, an autopilot run). Skip it for work the user already saw finished and approved in the chat.
-- **Answers**: when the user answers review items ("#3 yes, #5 no", or inline `→`), carry out those answers, remove the items, and log them in `log.md`.
-- `todo.md` and review answers are the user's own requests. Everything else in the hub is reference, like the rest of memory.
 
 @~/Documents/memory/index.md
