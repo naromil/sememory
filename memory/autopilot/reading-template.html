@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>To read</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--mute:#6b6b70;--line:#e2e0da;--acc:#2f6fdf;--warn:#c2410c;--ok:#15803d;--chip:#eef2fb}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1f2024;--ink:#ececef;--mute:#9a9aa3;--line:#33343a;--acc:#7aa7ff;--warn:#fb923c;--ok:#4ade80;--chip:#262c3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0}
+header .meta{color:var(--mute);font-size:13px}
+header .sp{flex:1}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 11px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:920px;margin:0 auto;padding:18px 20px 120px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:34px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.card.done{opacity:.45}
+.card h3{margin:0 0 4px;font-size:16px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tag{font-size:12px;padding:1px 8px;border-radius:99px;background:var(--chip);color:var(--acc);font-weight:600}
+.tag.warn{background:transparent;border:1px solid var(--warn);color:var(--warn)}
+.rec{color:var(--ok);font-weight:600}
+.mute{color:var(--mute);font-size:13px}
+.ans{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.ans input[type=text]{flex:1;min-width:180px;font:inherit;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.ans .read{margin-left:auto}
+figure{margin:12px 0}
+figure img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:system-ui,sans-serif;fill:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.two{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12px}
+.bar{height:8px;border-radius:4px;background:var(--acc)}
+ul.fyi{margin:0;padding-left:18px}ul.fyi li{margin:4px 0}
+code{font-size:13px;background:var(--chip);padding:0 4px;border-radius:4px}
+#dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 20px;display:flex;gap:10px;align-items:center;z-index:6}
+#out{flex:1;font-family:ui-monospace,monospace;font-size:13px;white-space:nowrap;overflow:auto;color:var(--mute)}
+/* slides mode */
+body.slides main>h2{display:none}
+body.slides .card{display:none;min-height:60vh}
+body.slides .card.cur{display:block}
+#nav{display:none;gap:8px;align-items:center}
+body.slides #nav{display:flex}
+</style>
+</head>
+<body>
+<header>
+<body>
+<header>
+  <h1>To read</h1>
+  <span class="meta">built YYYY-MM-DD HH:MM · N questions, N results · ~N min</span>
+  <span class="sp"></span>
+  <span id="nav"><button id="prev">←</button><span id="pos" class="meta"></span><button id="next">→</button></span>
+  <button id="mode">Slides</button>
+</header>
+<main>
+<!-- Agents: replace everything in <main> with this build's cards. Keep the styles, the dock and the script. -->
+
+<h2>Answer first</h2>
+<div class="card" data-id="#1">
+<h3><span class="tag">#1</span> Example: merge <code>next</code> into main and push?</h3>
+<p>One to three short sentences: what changed, how it was checked, what wasn't.</p>
+<p><span class="rec">Rec: yes</span></p>
+<div class="ans" data-kind="pick" data-opts="yes|no|after I test"></div>
+</div>
+
+<h2>Decide</h2>
+<div class="card" data-id="#2">
+<h3><span class="tag">#2</span> Example: which of these proposals?</h3>
+<table><tr><th>Option</th><th>Cost</th><th></th></tr>
+<tr><td>1 · small</td><td>1 h</td><td><div class="bar" style="width:20%"></div></td></tr>
+<tr><td>2 · large</td><td>1 day</td><td><div class="bar" style="width:90%"></div></td></tr></table>
+<p><span class="rec">Rec: 1</span></p>
+<div class="ans" data-kind="multi" data-opts="1|2" data-rec="1"></div>
+</div>
+
+<h2>FYI</h2>
+<div class="card" data-id="fyi-example">
+<h3>Example: finished work, one card per area</h3>
+<ul class="fyi"><li>What landed, in one line.</li></ul>
+<div class="ans" data-kind="none"></div>
+</div>
+
+</main>
+
+<div id="dock">
+  <span class="mute">Paste into chat:</span>
+  <div id="out">nothing picked yet</div>
+  <button class="primary" id="copy">Copy answers</button>
+  <button id="reset" title="clear all picks">Clear</button>
+</div>
+
+<script>
+const KEY='read-YYYY-MM-DD-HHMM';
+const st=JSON.parse(localStorage.getItem(KEY)||'{}');
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(st));render()};
+document.querySelectorAll('.ans').forEach(box=>{
+  const card=box.closest('.card'),id=card.dataset.id,kind=box.dataset.kind;
+  const s=st[id]=st[id]||{pick:[],text:'',read:false};
+  if(kind==='pick'||kind==='multi'){
+    box.dataset.opts.split('|').forEach(o=>{
+      const b=document.createElement('button');b.textContent=o;
+      b.onclick=()=>{
+        if(kind==='pick') s.pick=s.pick[0]===o?[]:[o];
+        else s.pick=s.pick.includes(o)?s.pick.filter(x=>x!==o):[...s.pick,o];
+        save()};
+      b.dataset.o=o;box.appendChild(b)});
+    if(box.dataset.rec){const r=document.createElement('button');r.textContent='take rec';r.className='mute';
+      r.onclick=()=>{s.pick=box.dataset.rec.split('|');save()};box.appendChild(r)}
+  }
+  if(kind!=='none'){
+    const t=document.createElement('input');t.type='text';t.placeholder=box.dataset.text||(kind==='text'?'correction…':'note (optional)…');
+    t.value=s.text;t.oninput=()=>{s.text=t.value;localStorage.setItem(KEY,JSON.stringify(st));out()};box.appendChild(t)}
+  const r=document.createElement('button');r.className='read';r.textContent='✓ read';
+  r.onclick=()=>{s.read=!s.read;save();if(document.body.classList.contains('slides')&&s.read)go(1)};box.appendChild(r);
+});
+function out(){
+  const parts=[];
+  for(const [id,s] of Object.entries(st)){
+    if(!s.pick.length&&!s.text)continue;
+    parts.push(`${id} ${[s.pick.join(' '),s.text].filter(Boolean).join(': ')}`)}
+  const read=Object.entries(st).filter(([id,s])=>s.read&&!s.pick.length&&!s.text).map(([id])=>id);
+  if(read.length)parts.push('read: '+read.join(' '));
+  document.getElementById('out').textContent=parts.length?parts.join(', '):'nothing picked yet';
+  return parts.join(', ');
+}
+function render(){
+  document.querySelectorAll('.ans').forEach(box=>{
+    const card=box.closest('.card'),s=st[card.dataset.id];
+    box.querySelectorAll('button[data-o]').forEach(b=>b.classList.toggle('on',s.pick.includes(b.dataset.o)));
+    box.querySelector('.read').classList.toggle('on',s.read);
+    card.classList.toggle('done',s.read&&!document.body.classList.contains('slides'));
+  });out();
+}
+document.getElementById('copy').onclick=async e=>{const t=out();if(!t)return;
+  try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  e.target.textContent='Copied ✓';setTimeout(()=>e.target.textContent='Copy answers',1500)};
+document.getElementById('reset').onclick=()=>{for(const k in st)st[k]={pick:[],text:'',read:false};document.querySelectorAll('.ans input').forEach(i=>i.value='');save()};
+// slides
+const cards=[...document.querySelectorAll('.card')];let i=0;
+function go(d){i=Math.max(0,Math.min(cards.length-1,i+d));cards.forEach((c,k)=>c.classList.toggle('cur',k===i));
+  document.getElementById('pos').textContent=`${i+1} / ${cards.length}`;window.scrollTo(0,0)}
+document.getElementById('mode').onclick=e=>{document.body.classList.toggle('slides');const on=document.body.classList.contains('slides');
+  e.target.textContent=on?'List':'Slides';e.target.classList.toggle('on',on);if(on)go(0);render()};
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('slides')||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1)});
+render();
+</script>
+</body>
+</html>
