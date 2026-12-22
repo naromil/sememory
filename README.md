@@ -4,6 +4,12 @@ A memory system for coding agents that is nothing but a folder of markdown files
 
 It was built for Claude Code, where it replaces the built-in auto-memory, but the rules are a plain `AGENTS.md` that any agent with a global instructions file can follow. It learns *how you work*, not just facts.
 
+## See it work
+
+[`demo/`](demo) holds a recorded week: four short sessions, then `/dream`. Clone the repo and open `demo/index.html` in a browser; there is nothing to install. The user in it is made up, the replies and the notes are the agent's own.
+
+![The last step: /dream has written two inferred habits, and a line ties the first to the four dated quotes it rests on](demo/screenshot.png)
+
 ## What's special about it
 
 **Plain tools, good instructions.** It grew out of experiments with hand-built retrieval (clustering, summary trees, custom tool sets). The finding was the Bitter Lesson: models already search and edit files well, so the leverage is in the instructions, not the machinery. Memory is a directory the agent organizes itself, with nested folders and an `index.md` at every level.
@@ -25,6 +31,7 @@ It was built for Claude Code, where it replaces the built-in auto-memory, but th
 ```
 AGENTS.md               the memory rules, appended to your agent's global instructions
 skills/dream/SKILL.md   /dream: consolidate recent sessions into memory
+demo/                   a recorded week, open index.html in a browser
 memory/                 empty skeleton for the memory folder
   index.md  inbox.md  about.md  character.md  working-style.md
   projects/index.md  system/index.md
