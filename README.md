@@ -6,7 +6,7 @@ It was built for Claude Code, where it replaces the built-in auto-memory, but th
 
 ## See it work
 
-[`demo/`](demo) holds a recorded week: four short sessions, then `/dream`. Clone the repo and open `demo/index.html` in a browser; there is nothing to install. The user in it is made up, the replies and the notes are the agent's own.
+**[Watch a recorded week](https://naromil.github.io/sememory/demo/)**: four short sessions, then `/dream`. The same page is in [`demo/`](demo), with nothing to install. The user in it is made up, the replies and the notes are the agent's own.
 
 ![The last step: /dream has written two inferred habits, and a line ties the first to the four dated quotes it rests on](demo/screenshot.png)
 
