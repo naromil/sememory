@@ -33,7 +33,7 @@ AGENTS.md               the memory rules, appended to your agent's global instru
 skills/dream/SKILL.md   /dream: consolidate recent sessions into memory
 demo/                   a recorded week, open index.html in a browser
 memory/                 empty skeleton for the memory folder
-  index.md  inbox.md  about.md  character.md  working-style.md
+  index.md  inbox.md  about.md  character.md  aesthetics.md  working-style.md
   projects/index.md  system/index.md
 install.sh              installs all of the above without overwriting anything
 LICENSE                 MIT
