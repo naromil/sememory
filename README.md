@@ -24,6 +24,8 @@ It was built for Claude Code, where it replaces the built-in auto-memory, but th
 
 **It learns who you are, not only what you said.** The agent records what is particular to you: how you phrase requests, what you push back on, what you pick when offered options. If you keep a notes vault or essays, `/dream` distills your values and way of reasoning into `character.md`, so agents making judgment calls for you lean the way you would.
 
+**Taste, guessed boldly.** The colours, shapes, sounds and wording you like go in `aesthetics.md`. One remark is enough for a broad rule: a wrong guess costs you one correction, the generic AI look costs you every time.
+
 **High stakes stay in your words.** Agents may infer low-stakes habits on their own, but rules like where they may commit, push or delete need your own words, quoted and dated.
 
 ## What's in the repo
