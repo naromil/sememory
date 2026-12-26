@@ -18,6 +18,8 @@ It was built for Claude Code, where it replaces the built-in auto-memory, but th
 - *In session*, the agent jots down quickly and without being asked: corrections, preferences, project constraints, machine quirks, in your own words and dated. It does not reorganize.
 - *`/dream`* reads the transcripts of recent sessions, checks the notes against what was really said, files the inbox, and does what no single session can: finds patterns that recur across sessions and weeks and writes them up as inferences.
 
+`/dream` was inspired by Anthropic's essay [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory), but it doesn't strictly follow it.
+
 **Levels of detail.** Specifics live in subject files, summaries on top of each file and in each directory's index, the broadest picture in a short root index that loads into every session. An agent starts wide and drills down.
 
 **Inferences sit above their evidence.** Every generalization is marked **inferred** and cites its dated occurrences ("3×: Jan 7 app-a, Jan 13 app-b …"). The original observations stay below it, never deleted, only marked superseded. So a wrong inference can always be traced and corrected, and new evidence strengthens, narrows or retracts it.
@@ -25,6 +27,8 @@ It was built for Claude Code, where it replaces the built-in auto-memory, but th
 **It learns who you are, not only what you said.** The agent records what is particular to you: how you phrase requests, what you push back on, what you pick when offered options. If you keep a notes vault or essays, `/dream` distills your values and way of reasoning into `character.md`, so agents making judgment calls for you lean the way you would.
 
 **Taste, guessed boldly.** The colours, shapes, sounds and wording you like go in `aesthetics.md`. One remark is enough for a broad rule: a wrong guess costs you one correction, the generic AI look costs you every time.
+
+**It trims what it reads up front.** Instructions loaded into every session cost tokens every time. `/dream` counts which skills and notes are really used and moves the rest out of the way, but never a safety rule.
 
 **High stakes stay in your words.** Agents may infer low-stakes habits on their own, but rules like where they may commit, push or delete need your own words, quoted and dated.
 
